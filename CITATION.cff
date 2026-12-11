@@ -7,6 +7,15 @@ authors:
   - family-names: Abdelfattah
     given-names: Asem
 version: 1.0.0
+date-released: 2026-12-11
+doi: 10.5281/zenodo.25098817
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25098817
+    description: "All versions (resolves to the latest)"
+  - type: doi
+    value: 10.5281/zenodo.25098818
+    description: "Version 1.0.0, the version cited in the paper"
 repository-code: "https://github.com/AsemAbdelfattah/niskanen-lean"
 license: Apache-2.0
 keywords:

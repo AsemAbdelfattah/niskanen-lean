@@ -63,6 +63,8 @@ The author wrote the formalization with an AI assistant, Claude (Anthropic), whi
 
 ## Citing
 
+The formalization is archived at Zenodo. Version 1.0.0, the version the paper cites, has the DOI [10.5281/zenodo.25098818](https://doi.org/10.5281/zenodo.25098818); the DOI [10.5281/zenodo.25098817](https://doi.org/10.5281/zenodo.25098817) always resolves to the latest version.
+
 To cite the formalization, use the details in [`CITATION.cff`](CITATION.cff). To cite the results, cite the paper.
 
 ## License
