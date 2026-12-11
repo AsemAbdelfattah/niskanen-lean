@@ -877,7 +877,10 @@ theorem table1_competitive_output :
   norm_num
 
 /-- Competitive industry: revenue 10,000 (price 100); cost 10,000 (unit cost 100); no
-profit; consumer surplus 5,000; factor surplus 1,250. -/
+profit; consumer surplus 5,000; factor surplus 1,250. Each firm takes the price of output
+and of factors as given, so the industry's average and marginal revenue are both the price,
+the marginal value 100, and its average and marginal cost are both the factor supply price,
+100. The second and fourth conjuncts therefore cover two rows of the table each. -/
 theorem table1_competitive_figures :
     revenue 200 1 100 = 10000 ∧ marginalValue 200 1 100 = 100 ∧
     outlay 75 (1 / 4) 100 = 10000 ∧ supplyPrice 75 (1 / 4) 100 = 100 ∧
@@ -1754,6 +1757,40 @@ theorem wastedSlack_example :
 
 /-! ### An example between the two thresholds -/
 
+/-- **Figure 5 contains slopes at which the bureau beats the monopoly.** The figure's slope
+axis reaches `d = 1`, so it includes factor supply prices that rise more than half as
+steeply as demand falls (`2 d > b`). For every such slope, a bureau leaves more total
+surplus than a monopoly facing the same demand and the same factor supply price. At
+`d = 3/4`, for example, the bureau produces 140, the monopoly 50, and the competitive
+industry 100. -/
+theorem figure5_bureau_beats_monopoly {d Qm : ℝ} (h : 1 / 2 < d)
+    (hm : IsMonopolyOutput (revenue 200 1) (outlay (100 - 100 * d) d) Qm) :
+    totalValue 200 1 Qm - resourceCost (100 - 100 * d) d Qm <
+      totalValue 200 1 (200 * (1 + d) / (1 + 2 * d)) -
+        resourceCost (100 - 100 * d) d (200 * (1 + d) / (1 + 2 * d)) :=
+  (monopoly_surplus_lt_bureau_iff (by norm_num) (by linarith) (by linarith) (by linarith)
+    (by linarith) hm (figure5_rising (by linarith))).2 (by linarith)
+
+/-- Figure 5 at `d = 3/4`, where the cost intercept is 25: monopoly 50, bureau 140,
+competitive industry 100. Total surplus: 6,562.5, 7,350 and 8,750. -/
+theorem figure5_steep_example :
+    IsMonopolyOutput (revenue 200 1) (outlay 25 (3 / 4)) 50 ∧
+      IsNiskanenOutput (totalValue 200 1) (outlay 25 (3 / 4)) 140 ∧
+      IsEfficient (totalValue 200 1) (resourceCost 25 (3 / 4)) 100 ∧
+      totalValue 200 1 50 - resourceCost 25 (3 / 4) 50 = 13125 / 2 ∧
+      totalValue 200 1 140 - resourceCost 25 (3 / 4) 140 = 7350 ∧
+      totalValue 200 1 100 - resourceCost 25 (3 / 4) 100 = 8750 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [monopoly_iff (by norm_num) (by norm_num)]
+    norm_num
+  · rw [bureau_budget_constrained_iff (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num)]
+    norm_num
+  · rw [efficient_iff (by norm_num) (by norm_num)]
+    norm_num
+  · simp only [totalValue, resourceCost, quadCost]
+    norm_num
+
 /-- Table 1's demand and cost intercept with the cost slope raised to `d = 0.75`, so that
 `b / 2 < d < b`. Outputs: monopoly 250/7 (about 35.7), bureau 100, all-or-nothing
 monopolist 50, competitive industry 500/7 (about 71.4). Total surplus: 46875/14 (about
@@ -1800,5 +1837,59 @@ theorem affordability_needed :
   · rw [bureau_budget_constrained_iff (by norm_num) (by norm_num) (by norm_num)
       (by norm_num)]
     norm_num
+
+/-- **When the slack is used up, a demand-constrained bureau always leaves less total
+surplus than the monopoly.** The article expects a bureau's costs to rise until they exhaust
+its budget (p. 303). If the whole slack is spent on real resources, total surplus under the
+bureau is its spending less the resource cost, `C - S`, which is the factor surplus. For a
+demand-constrained bureau this is always below the monopoly's total surplus, with no
+condition on the slopes. -/
+theorem bureau_wasted_slack_lt_monopoly {a b c d : ℝ} (hb : 0 < b) (hbd : 0 < b + d)
+    (hc : 0 < c) (hca : c < a) (h : 2 * b * c < a * (b - 2 * d)) {Qm Qn : ℝ}
+    (hm : IsMonopolyOutput (revenue a b) (outlay c d) Qm)
+    (hn : IsNiskanenOutput (totalValue a b) (outlay c d) Qn) :
+    outlay c d Qn - resourceCost c d Qn < totalValue a b Qm - resourceCost c d Qm := by
+  have hn' := (bureau_demand_constrained_iff hb hc hca h Qn).1 hn
+  have hm' := (monopoly_iff hbd hca Qm).1 hm
+  have hu : b * Qn = a := by rw [hn']; field_simp
+  have hv : 2 * (b + d) * Qm = a - c := by rw [hm']; field_simp
+  have hv0 : 0 < Qm := by
+    rw [hm']
+    exact div_pos (by linarith) (by linarith)
+  have ha : 0 < a := by linarith
+  have hu0 : 0 < Qn := by rw [hn']; exact div_pos ha hb
+  have hb2d : 0 < b - 2 * d := by
+    by_contra hneg
+    have hneg' : b - 2 * d ≤ 0 := not_lt.mp hneg
+    nlinarith [mul_nonpos_of_nonneg_of_nonpos ha.le (sub_nonpos.mpr (by linarith : b ≤ 2 * d))]
+  -- the demand-constrained condition, in terms of the two outputs
+  have key : Qn * (b + 2 * d) < 4 * (b + d) * Qm := by
+    have h' : 2 * b * (b * Qn - 2 * (b + d) * Qm) < b * Qn * (b - 2 * d) := by
+      rw [hu, hv]
+      linarith
+    nlinarith
+  have goal : d * Qn ^ 2 < 3 * (b + d) * Qm ^ 2 := by
+    rcases le_or_gt d 0 with hd | hd
+    · nlinarith [sq_nonneg Qn, mul_pos hbd (pow_pos hv0 2)]
+    · have hk : 0 < b + 2 * d := by linarith
+      have sq : (Qn * (b + 2 * d)) ^ 2 < (4 * (b + d) * Qm) ^ 2 := by
+        have : 0 < Qn * (b + 2 * d) := mul_pos hu0 hk
+        nlinarith
+      have fac : 16 * d * (b + d) ≤ 3 * (b + 2 * d) ^ 2 := by
+        nlinarith [mul_pos (by linarith : (0:ℝ) < 3 * b + 2 * d) hb2d]
+      nlinarith [sq_nonneg Qn, mul_nonneg (sq_nonneg Qn) (sub_nonneg.mpr fac)]
+  simp only [outlay, resourceCost, totalValue, quadCost]
+  nlinarith [goal, hv]
+
+/-- **With rising factor prices, the all-or-nothing monopolist produces strictly less than
+the competitive output.** This is also the output of a bureaucrat who maximizes the
+discretionary budget, `B - C`. -/
+theorem allOrNothing_lt_competitive {a b c d : ℝ} (hb : 0 < b) (hd : 0 < d) (hca : c < a)
+    {Qp Qe : ℝ} (hp : IsMonopolyOutput (totalValue a b) (outlay c d) Qp)
+    (he : IsEfficient (totalValue a b) (resourceCost c d) Qe) : Qp < Qe := by
+  rw [allOrNothing_monopoly_iff (by linarith) hca] at hp
+  rw [efficient_iff (by linarith) hca] at he
+  rw [hp, he]
+  exact div_lt_div_of_pos_left (by linarith) (by linarith) (by linarith)
 
 end Niskanen

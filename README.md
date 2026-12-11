@@ -2,14 +2,14 @@
 
 This repository contains a machine-checked formalization of the model in William A. Niskanen, "The Peculiar Economics of Bureaucracy," *American Economic Review* 58(2), 1968, pp. 293–305. It accompanies the paper "Peculiar, and Mostly Right: A Machine-Checked Reading of Niskanen's Bureau" by Asem Abdelfattah.
 
-The formalization is one file, [`MathEcon/Niskanen.lean`](MathEcon/Niskanen.lean). It has 110 theorems in about 1,800 lines. Lean checks every step of every proof. Each theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, and `Quot.sound`), so no proof contains an unproved step.
+The formalization is one file, [`MathEcon/Niskanen.lean`](MathEcon/Niskanen.lean). It has 114 theorems in about 1,900 lines. Lean checks every step of every proof. Each theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, and `Quot.sound`), so no proof contains an unproved step.
 
 ## What the file proves
 
 - A budget-maximizing bureau that can afford the efficient output produces at least that output. The result assumes nothing about the shape of the value function.
 - In the linear model, the exact outputs of a competitive industry, a monopoly, and a bureau, and the conditions under which the bureau produces more than, and at most twice, the competitive output.
 - All fifty figures in Table 1 of the article. One printed figure differs from the exact value in the last digit.
-- Twelve of the article's statements about the bureau, most of them on how its output and budget respond to changes in demand and cost (Table 3 of the paper). Nine hold as written.
+- Twelve of the article's statements about the bureau, most of them on how its output and budget respond to changes in demand and cost (Table 3 of the paper). Nine hold in the case for which the article makes them.
 - Three statements that need a condition the article does not give:
   - A bureau leaves less total surplus than a monopoly only if its output is more than one and a half times the competitive output.
   - The output of a budget-constrained bureau grows by more than a shift in demand only if demand falls more than twice as steeply as the factor supply price rises (`2d < b`).
@@ -32,6 +32,9 @@ All theorem names are in the namespace `Niskanen`.
 | Proposition 7 | `bureau_oversupply`, `bureau_more_than_twice_of_falling_cost` |
 | Table 1 | the eleven theorems whose names begin with `table1_` |
 | Table 2 | `steepCost_example` |
+| Section 6, the article's Figure 5 | `figure5_bureau_beats_monopoly`, `figure5_steep_example` |
+| Section 6, slack used up | `wastedSlack_example`, `bureau_wasted_slack_lt_monopoly` |
+| Section 9, the discretionary budget | `allOrNothing_lt_competitive` |
 | Table 3 | the theorems named in its third column |
 
 ## Checking the proofs yourself
