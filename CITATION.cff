@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below. To cite the results, cite the accompanying paper."
+type: software
+title: "Niskanen's Bureau in Lean 4"
+abstract: "A Lean 4 formalization of the model in William A. Niskanen, 'The Peculiar Economics of Bureaucracy', American Economic Review 58(2), 1968, pp. 293-305. It accompanies the paper 'Peculiar, and Mostly Right: A Machine-Checked Reading of Niskanen's Bureau'."
+authors:
+  - family-names: Abdelfattah
+    given-names: Asem
+version: 1.0.0
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - bureaucracy
+  - public choice
+  - Niskanen

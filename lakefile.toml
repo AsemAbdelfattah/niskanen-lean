@@ -1,0 +1,22 @@
+name = "MathEcon"
+version = "1.0.0"
+description = "A Lean 4 formalization of Niskanen (1968), The Peculiar Economics of Bureaucracy"
+license = "Apache-2.0"
+keywords = ["economics", "public choice", "bureaucracy"]
+defaultTargets = ["MathEcon"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # no Mathlib copyright header needed
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+# The formalization of Niskanen (1968). `lake build` builds this.
+[[lean_lib]]
+name = "MathEcon"
